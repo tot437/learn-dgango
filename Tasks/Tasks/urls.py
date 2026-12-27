@@ -16,14 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
-from newyear import views as newyear_views
+from task import views as task_views
+from django.views.generic import RedirectView
 
 urlpatterns = [
-    path("", include("task.urls"), name="home"),
+    path("", RedirectView.as_view(pattern_name="task:index", permanent=False), name="home"),
     path("admin/", admin.site.urls),
     path("task/", include("task.urls")),
     path("starting/", include("starting.urls")),
     path("newyear/", include("newyear.urls")),
-
 ]
 
